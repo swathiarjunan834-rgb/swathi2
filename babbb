@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    width:400px;
+    padding:35px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    color:white;
+}
+
+.logo{
+    text-align:center;
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.input-box{
+    margin-bottom:18px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:6px;
+    font-size:14px;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+}
+
+.input-box input::placeholder{
+    color:#f1f1f1;
+}
+
+.file-upload{
+    margin-bottom:20px;
+}
+
+.file-upload input{
+    width:100%;
+    padding:10px;
+    background:white;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#8B5E3C;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#6F4E37;
+}
+
+.error{
+    text-align:center;
+    margin-top:12px;
+    color:#ffb3b3;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="logo">☕</div>
+    <h2>Brew Haven Cafe</h2>
+
+    <form id="loginForm">
+        <div class="input-box">
+            <label>Email ID</label>
+            <input type="email" id="email" placeholder="Enter your email">
+        </div>
+
+        <div class="input-box">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number">
+        </div>
+
+        <div class="input-box">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+        </div>
+
+        <div class="file-upload">
+            <label>Upload Profile Photo</label>
+            <input type="file" id="photo" accept="image/*">
+        </div>
+
+        <button type="submit">Login</button>
+
+        <div class="error" id="message"></div>
+    </form>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+    let photo = document.getElementById("photo").files.length;
+
+    if(email && phone && password && photo){
+        alert("Login Successful!");
+        
+        // Redirect to next page
+        window.location.href = "home.html";
+    }
+    else{
+        document.getElementById("message").innerText =
+        "Please fill all fields and upload your photo.";
+    }
+});
+</script>
+
+</body>
+</html>
